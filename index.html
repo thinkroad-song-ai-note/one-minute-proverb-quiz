@@ -240,7 +240,7 @@ function answer(good,chosenBtn){
   markAnswer(good,chosenBtn);
   if(good){
     correct++;score+=10;
-    const praises=["정말 잘하셨어요! 🎉","대단하십니다! ⭐","속담 박사님이세요! 👏","멋져요! 정확해요! 🌸","훌륭하십니다! 💐"];
+    const praises=["정말 잘하셨어요! 🎉","대단하십니다! ⭐","속담 박사님이세요! 👏","멋져요! 정확해요! 🌷","훌륭하십니다! 💐"];
     setFeedback(praises[Math.floor(Math.random()*praises.length)]+" +10점");
     chime();
   }else{
@@ -319,7 +319,7 @@ function finish(){
   $("stars").textContent="⭐".repeat(stars)+"☆".repeat(3-stars);
   $("resultTitle").textContent=correct>=8?"속담 박사님이세요!":correct>=5?"정말 잘하셨어요!":"끝까지 해내셨어요!";
   $("finalScore").textContent=score+"점";
-  $("resultSub").textContent=TOTAL+"문제 중 "+correct+"문제를 맞히셨어요. 오늘 "+count+"번 하셨고, 최고 별은 "+bestStars()+"개예요. 🌸";
+  $("resultSub").textContent=TOTAL+"문제 중 "+correct+"문제를 맞히셨어요. 오늘 "+count+"번 하셨고, 최고 별은 "+bestStars()+"개예요. 🌷";
   if(wrong.length){$("review").classList.remove("hidden");$("review").innerHTML="<b>다시 보면 좋은 속담</b><br>"+wrong.map(x=>"· "+x).join("<br>")}
   else{$("review").classList.add("hidden")}
   [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.3,"triangle",.2),i*150));
